@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: olivetti-app-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: olivetti-app
+  template:
+    metadata:
+      labels:
+        app: olivetti-app
+    spec:
+      containers:
+      - name: olivetti-app
+        image: <YOUR_DOCKERHUB_USERNAME>/olivetti-app:latest
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: olivetti-app-service
+spec:
+  selector:
+    app: olivetti-app
+  type: LoadBalancer
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 5000
